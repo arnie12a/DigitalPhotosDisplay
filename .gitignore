@@ -1,0 +1,11 @@
+# Photograph collection
+web/public/photos/
+
+# Original photographs
+originals/
+
+# Python environment
+.venv/
+
+# Vercel configuration
+.vercel/
