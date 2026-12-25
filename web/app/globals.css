@@ -1,0 +1,985 @@
+
+@import "tailwindcss";
+
+/* ========================================
+   GLOBAL STYLES
+======================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #101010;
+  color: #eeeeee;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible {
+  outline: 2px solid #eac22f;
+  outline-offset: 3px;
+}
+
+.viewfinder-page {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: radial-gradient(
+    ellipse at center,
+    #292929,
+    #101010 75%
+  );
+}
+
+/* ========================================
+   CAMERA BODY
+======================================== */
+
+.camera {
+  width: 100%;
+  max-width: 1000px;
+  padding: 26px;
+  border-radius: 26px;
+  background: linear-gradient(
+    145deg,
+    #363636,
+    #242424 45%,
+    #1b1b1b
+  );
+  border: 1px solid #505050;
+  box-shadow:
+    0 30px 80px #00000099,
+    inset 0 1px 2px #ffffff20,
+    inset 0 -3px 5px #00000066;
+}
+
+.camera-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px 20px;
+}
+
+.camera-brand {
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+  color: #dddddd;
+}
+
+.camera-brand span {
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 1.5px;
+  color: #aaaaaa;
+}
+
+.camera-model {
+  font-size: 14px;
+  letter-spacing: 2px;
+  color: #bbbbbb;
+}
+
+.camera-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 180px;
+  gap: 24px;
+  align-items: center;
+}
+
+/* ========================================
+   LCD SCREEN
+======================================== */
+
+.screen-bezel {
+  padding: 12px;
+  background: #0b0b0b;
+  border-radius: 10px;
+  border: 2px solid #464646;
+  box-shadow:
+    inset 0 3px 8px #000000,
+    0 1px 2px #ffffff15;
+}
+
+.lcd-screen {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #080808;
+}
+
+.photo-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.display-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  user-select: none;
+}
+
+/* Screen status */
+
+.screen-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px;
+  background: linear-gradient(
+    #00000099,
+    transparent
+  );
+  color: #ffffff;
+}
+
+.screen-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+/* Photograph metadata */
+
+.screen-bottom {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 40px 14px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 10px;
+  background: linear-gradient(
+    transparent,
+    #000000dd
+  );
+}
+
+.photo-metadata {
+  min-width: 0;
+}
+
+.photo-trip {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #dddddd;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+
+.photo-trip span {
+  font-size: 13px;
+}
+
+.photo-metadata h2 {
+  font-size: clamp(12px, 2vw, 20px);
+  font-weight: 500;
+  margin: 5px 0;
+  overflow-wrap: anywhere;
+}
+
+.photo-date {
+  font-size: 12px;
+  color: #cccccc;
+}
+
+.photo-count {
+  font-size: 11px;
+  white-space: nowrap;
+  color: #dddddd;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Slideshow progress */
+
+.progress-track {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: #ffffff22;
+}
+
+.progress-fill {
+  height: 100%;
+  background: #eeeeee;
+  animation-name: slideshow-progress;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+@keyframes slideshow-progress {
+  from {
+    width: 0%;
+  }
+
+  to {
+    width: 100%;
+  }
+}
+
+.screen-message {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  color: #bbbbbb;
+  text-align: center;
+  padding: 16px;
+}
+
+/* ========================================
+   CAMERA CONTROLS
+======================================== */
+
+.camera-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
+
+.top-buttons {
+  display: flex;
+  gap: 22px;
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+}
+
+.control-group span {
+  color: #aaaaaa;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.camera-button {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 32px;
+  border-radius: 7px;
+  border: 1px solid #4b4b4b;
+  background: linear-gradient(
+    #383838,
+    #191919
+  );
+  color: #eeeeee;
+  box-shadow: 0 3px 4px #00000066;
+  transition: background 120ms ease;
+}
+
+.camera-button:hover {
+  background: #414141;
+}
+
+.camera-button:active,
+.shuffle-button:active,
+.select-button:active {
+  transform: translateY(2px);
+}
+
+/* ========================================
+   DIRECTIONAL PAD
+======================================== */
+
+.direction-pad {
+  width: 154px;
+  height: 154px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  padding: 5px;
+  border-radius: 50%;
+  border: 2px solid #4a4a4a;
+  background: linear-gradient(
+    145deg,
+    #3a3a3a,
+    #1b1b1b
+  );
+  box-shadow:
+    0 5px 8px #00000066,
+    inset 0 1px 2px #ffffff22;
+}
+
+.direction {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  color: #dddddd;
+  border-radius: 50%;
+  transition: background 120ms ease;
+}
+
+.direction:hover {
+  background: #ffffff10;
+}
+
+.direction:active {
+  background: #00000055;
+}
+
+.up {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.left {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.right {
+  grid-column: 3;
+  grid-row: 2;
+}
+
+.down {
+  grid-column: 2;
+  grid-row: 3;
+}
+
+.select-button {
+  grid-column: 2;
+  grid-row: 2;
+  border-radius: 50%;
+  border: 1px solid #555555;
+  background: linear-gradient(
+    #353535,
+    #151515
+  );
+  color: #eeeeee;
+  font-size: 12px;
+  font-weight: bold;
+  box-shadow: 0 2px 4px #00000077;
+}
+
+.select-button:hover {
+  background: #414141;
+}
+
+/* ========================================
+   SHUFFLE BUTTON AND LED
+======================================== */
+
+.shuffle-control {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.shuffle-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border: 1px solid #505050;
+  border-radius: 7px;
+  background: linear-gradient(
+    #383838,
+    #191919
+  );
+  color: #dddddd;
+  font-size: 10px;
+  letter-spacing: 1px;
+  box-shadow: 0 3px 5px #00000066;
+  transition:
+    background 120ms ease,
+    border-color 120ms ease;
+}
+
+.shuffle-button:hover {
+  background: #414141;
+}
+
+.shuffle-active {
+  border-color: #994444;
+  background: linear-gradient(
+    #3c2929,
+    #211818
+  );
+}
+
+.indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: #999999;
+}
+
+.indicator-active {
+  color: #ff7777;
+}
+
+.indicator-light {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #482020;
+  border: 1px solid #663333;
+  transition:
+    background 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.light-on {
+  background: #ff2222;
+  border-color: #ff5555;
+  box-shadow:
+    0 0 8px #ff2222,
+    0 0 16px #ff222288;
+}
+
+/* ========================================
+   TRIP MENU
+======================================== */
+
+.trip-menu {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #12161c;
+  color: #eeeeee;
+  overflow: hidden;
+}
+
+/* Yellow menu header */
+
+.menu-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 14px 16px;
+  background: #eac22f;
+  color: #171717;
+  border-bottom: 1px solid #b79a25;
+  flex-shrink: 0;
+}
+
+.menu-heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.menu-total {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+/* Menu subheader */
+
+.menu-subheader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 13px 16px 8px;
+  color: #89929e;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.3px;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Scrollable trip list */
+
+.trip-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 5px 12px 12px;
+  scrollbar-width: thin;
+  scrollbar-color: #555d67 transparent;
+  overscroll-behavior: contain;
+}
+
+.trip-list::-webkit-scrollbar {
+  width: 4px;
+}
+
+.trip-list::-webkit-scrollbar-thumb {
+  background: #555d67;
+  border-radius: 4px;
+}
+
+/* Individual trip */
+
+.trip-option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  padding: 9px 12px;
+  margin-bottom: 5px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: #20252c;
+  color: #eeeeee;
+  text-align: left;
+  transition:
+    background 120ms ease,
+    border-color 120ms ease;
+}
+
+.trip-option:hover {
+  background: #2e353e;
+  border-color: #424b56;
+}
+
+.trip-number {
+  min-width: 18px;
+  font-size: 10px;
+  color: #7d8793;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Trip thumbnails */
+
+.trip-thumbnail {
+  width: 58px;
+  height: 43px;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 3px;
+  background: #101318;
+  display: grid;
+  place-items: center;
+  border: 1px solid #ffffff15;
+}
+
+.trip-thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Trip information */
+
+.trip-information {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  gap: 5px;
+}
+
+.trip-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.trip-emoji {
+  font-size: 17px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.trip-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.trip-photo-count {
+  font-size: 10px;
+  color: #929ba6;
+}
+
+.trip-arrow {
+  flex-shrink: 0;
+  color: #69737f;
+  opacity: 0;
+}
+
+/* Selected trip */
+
+.trip-selected {
+  background: #eac22f;
+  border-color: #f6d759;
+  color: #171717;
+}
+
+.trip-selected:hover {
+  background: #f0cb43;
+  border-color: #f6d759;
+}
+
+.trip-selected .trip-title {
+  font-weight: 700;
+}
+
+.trip-selected .trip-number,
+.trip-selected .trip-photo-count {
+  color: #655318;
+}
+
+.trip-selected .trip-arrow {
+  opacity: 1;
+  color: #171717;
+}
+
+.trip-selected .trip-thumbnail {
+  border-color: #00000030;
+}
+
+/* Menu footer */
+
+.menu-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 11px 14px;
+  background: #090c10;
+  border-top: 1px solid #2a3038;
+  flex-shrink: 0;
+}
+
+.menu-footer-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #a8b0bb;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.menu-key {
+  padding: 3px 5px;
+  border: 1px solid #eac22f;
+  border-radius: 3px;
+  color: #eac22f;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+/* ========================================
+   CAMERA FOOTER
+======================================== */
+
+.camera-footer {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 4px 0;
+  color: #999999;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.keyboard-hint {
+  margin-top: 30px;
+  color: #777777;
+  font-size: 11px;
+  text-align: center;
+  line-height: 1.8;
+}
+
+/* ========================================
+   MOBILE RESPONSIVENESS
+======================================== */
+
+@media (max-width: 650px) {
+  .viewfinder-page {
+    padding: 12px;
+  }
+
+  .camera {
+    padding: 14px;
+    border-radius: 18px;
+  }
+
+  .camera-body {
+    grid-template-columns: minmax(0, 1fr) 92px;
+    gap: 10px;
+  }
+
+  .camera-controls {
+    gap: 16px;
+  }
+
+  .screen-bezel {
+    padding: 5px;
+  }
+
+  .direction-pad {
+    width: 92px;
+    height: 92px;
+    padding: 2px;
+  }
+
+  .direction svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .select-button {
+    font-size: 9px;
+  }
+
+  .top-buttons {
+    gap: 8px;
+  }
+
+  .camera-button {
+    width: 32px;
+    height: 25px;
+  }
+
+  .camera-button svg {
+    width: 14px;
+  }
+
+  .control-group span {
+    font-size: 7px;
+  }
+
+  .shuffle-button {
+    font-size: 8px;
+    padding: 8px;
+    gap: 4px;
+  }
+
+  .shuffle-button svg {
+    width: 13px;
+  }
+
+  .camera-brand {
+    font-size: 16px;
+  }
+
+  .camera-brand span {
+    font-size: 9px;
+  }
+
+  .camera-model {
+    font-size: 11px;
+  }
+
+  .screen-top {
+    padding: 5px;
+  }
+
+  .screen-top svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .screen-bottom {
+    padding: 20px 6px 6px;
+  }
+
+  .screen-label,
+  .photo-trip,
+  .photo-date,
+  .photo-count {
+    font-size: 8px;
+  }
+
+  .photo-trip {
+    gap: 4px;
+    letter-spacing: 0.5px;
+  }
+
+  .photo-trip span {
+    font-size: 10px;
+  }
+
+  .photo-metadata h2 {
+    font-size: 11px;
+  }
+
+  /* Mobile trip menu */
+
+  .menu-header {
+    padding: 7px 8px;
+  }
+
+  .menu-heading {
+    font-size: 10px;
+    gap: 5px;
+    letter-spacing: 0.5px;
+  }
+
+  .menu-heading svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  .menu-total {
+    font-size: 7px;
+    letter-spacing: 0;
+  }
+
+  .menu-subheader {
+    padding: 6px 8px;
+    font-size: 7px;
+    letter-spacing: 0.5px;
+  }
+
+  .trip-list {
+    padding: 3px 5px;
+  }
+
+  .trip-option {
+    gap: 6px;
+    padding: 5px;
+    margin-bottom: 3px;
+  }
+
+  .trip-number {
+    font-size: 8px;
+    min-width: 12px;
+  }
+
+  .trip-thumbnail {
+    width: 30px;
+    height: 24px;
+  }
+
+  .trip-information {
+    gap: 2px;
+  }
+
+  .trip-title {
+    font-size: 9px;
+    gap: 4px;
+  }
+
+  .trip-emoji {
+    font-size: 12px;
+  }
+
+  .trip-photo-count {
+    font-size: 7px;
+  }
+
+  .trip-arrow {
+    width: 10px;
+  }
+
+  .menu-footer {
+    padding: 5px 6px;
+    gap: 3px;
+  }
+
+  .menu-footer-item {
+    font-size: 7px;
+    gap: 2px;
+  }
+
+  .menu-footer-item svg {
+    width: 9px;
+    height: 9px;
+  }
+
+  .menu-key {
+    font-size: 7px;
+    padding: 1px 3px;
+  }
+
+  .camera-footer {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .keyboard-hint {
+    display: none;
+  }
+}
+
+/* Very small mobile screens */
+
+@media (max-width: 380px) {
+  .camera {
+    padding: 10px;
+  }
+
+  .camera-body {
+    grid-template-columns: minmax(0, 1fr) 76px;
+    gap: 7px;
+  }
+
+  .direction-pad {
+    width: 76px;
+    height: 76px;
+  }
+
+  .camera-controls {
+    gap: 10px;
+  }
+
+  .camera-button {
+    width: 28px;
+    height: 23px;
+  }
+
+  .shuffle-button {
+    font-size: 7px;
+    padding: 7px;
+  }
+
+  .trip-thumbnail {
+    width: 23px;
+    height: 20px;
+  }
+
+  .trip-option {
+    gap: 4px;
+  }
+
+  .trip-arrow {
+    display: none;
+  }
+
+  .menu-footer-item {
+    font-size: 6px;
+  }
+}
